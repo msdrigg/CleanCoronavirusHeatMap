@@ -81,17 +81,29 @@ html {
   text-align: center;
 }
 
-h4, p {
+h4 {
   fill: #000;
-  font: bold 18px sans-serif;
+  font: bold 19px sans-serif;
   text-anchor: middle;
-  
 }
 
 p {
   fill: #000;
   font: 12px sans-serif;
   text-anchor: middle;
+  padding: 0px;
+}
+
+.footer p {
+  font: 12px sans-serif;
+  padding-left: 36px;
+  text-indent: -36px;
+}
+
+h5 {
+  margin-block-end: .8em;
+  font: bold 14px sans-serif;	
+  margin-block-start: 3em;
 }
 
 
@@ -115,13 +127,19 @@ div.tooltip {
 <div class="title">
 <h4>
   Visualizing the Spread of COVID-19 in South Carolina
-  <br>
-  Source: <a href="https://scdhec.gov/infectious-diseases/viruses/coronavirus-disease-2019-covid-19">
-  SCDHEC</a>
 </h4>
 <p>
   Hover over bubbles to see details
 </p>
+</div>
+<div class="footer">
+  <h5>
+  Sources
+  </h5>
+  <p>
+  &quotDHEC News Releases, Information & Videos (COVID-19).&quot <italics>SCDHEC</italics>. https://scdhec.gov/infectious-diseases/viruses/coronavirus-disease-2019-covid-19/dhec-news-releases-videos-2019-ncov. Accessed 27 Mar. 2020.
+  </p>
+</div>
 </body>
 <script src="//d3js.org/d3.v3.min.js" charset="utf-8"></script>
 <script src="https://d3js.org/d3-array.v1.min.js"></script>
@@ -132,7 +150,7 @@ div.tooltip {
 var width = 420,
     height = 360;
 
-var maxRadius = 25;
+var maxRadius = 28;
 var maxData = 100;
 
 var sc_projection = d3.geoAlbers()
@@ -243,7 +261,7 @@ function drawLegend(){
 		.text(function (d) { return d[1]; } );
 	timeLegend = svg.append("g")
 		.attr("class", "timeLegend")
-		.attr("transform", "translate(" + 60 + "," + (height - (20 + 130)) + ")")
+		.attr("transform", "translate(" + 60 + "," + (height - (20 + 32 + 4*maxRadius)) + ")")
 		.data([0]);
 		
 	timeLegend.append("rect")
@@ -410,8 +428,8 @@ function transitionToDay(day){
 }
 
 d3.json("states.json", function(error, sc) {  
-  var state = topojson.feature(sc, sc.objects.places);
   if (error) return console.error(error);
+  var state = topojson.feature(sc, sc.objects.places);
 
   svg.append("path")
       .datum(state)
