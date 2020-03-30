@@ -5,6 +5,7 @@ import sys
 import os
 import pandas as pd
 import numpy as np
+import data_processing
 
 
 def get_cases(url):
@@ -48,3 +49,4 @@ if __name__ == "__main__":
     county_df = get_cases(url)
     
     county_df.to_csv("new_total.csv", index=False)
+    data_processing.main(virus_filename="new_total.csv")
