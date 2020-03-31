@@ -10,8 +10,8 @@ import data_processing
 
 def get_cases(url):
     data = requests.get(url).text
-    data_table = re.search(r"(<ul>.*?(?:<li>.+?</li>)+?.*?</ul>)", data, re.DOTALL).group(1)
-    statements = re.findall(r"<li>(.+?)</li>",data_table, re.DOTALL)
+    data_table = re.search(r"(<ul>.*?(?:<li.*?>.+?</li>)+?.*?</ul>)", data, re.DOTALL).group(1)
+    statements = re.findall(r"<li.*?>(.+?)</li>",data_table, re.DOTALL)
     new_dict = {}
     county_df = pd.read_csv("SC_VIRUS_TOTAL.csv")
     counties = county_df.keys()
